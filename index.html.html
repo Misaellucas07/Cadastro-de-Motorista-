@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadastro de Motorista — J&T Express</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --red: #E61A0F; --red2: #c41208; --border: #f0c8cc; }
+    body { font-family: 'DM Sans', sans-serif; background: #f7eef0; min-height: 100vh; padding: 12px; color: #1a0608; font-size: 13px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .header { background: #E61A0F; border-radius: 10px; padding: 12px 18px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: relative; overflow: hidden; }
+    .header::before { content:''; position:absolute; top:-30px; right:160px; width:120px; height:120px; border-radius:50%; background:rgba(255,107,122,0.1); }
+    .h-left { position: relative; z-index: 1; }
+    .h-left h1 { font-family:'Rajdhani',sans-serif; color:#fff; font-size:18px; font-weight:700; letter-spacing:0.5px; display:flex; align-items:center; gap:6px; }
+    .h-left h1 i { font-size:17px; }
+    .h-left p { color:rgba(255,210,212,0.9); font-size:11px; margin-top:2px; }
+    .h-badges { display:flex; gap:6px; margin-top:6px; }
+    .badge { background:rgba(255,255,255,0.15); color:#fff; font-size:11px; font-weight:500; padding:2px 10px; border-radius:20px; border:1px solid rgba(255,255,255,0.25); }
+    .badge.hl { background:rgba(255,107,122,0.4); border-color:rgba(255,107,122,0.6); }
+    .h-right { position:relative; z-index:1; flex-shrink:0; text-align:center; }
+    .jt-box { background:rgba(255,255,255,0.13); border:1px solid rgba(255,255,255,0.25); border-radius:8px; padding:6px 14px; display:inline-block; }
+    .jt-name { font-family:'Rajdhani',sans-serif; font-size:18px; font-weight:700; color:#fff; letter-spacing:2px; line-height:1; }
+    .jt-sub { font-size:10px; color:#fff; letter-spacing:2px; font-weight:500; margin-top:2px; text-align:center; }
+
+    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
+    .stat { background:#fff; border:1px solid var(--border); border-radius:8px; padding:8px 12px; text-align:center; }
+    .stat-n { font-family:'Rajdhani',sans-serif; font-size:22px; font-weight:700; color:var(--red); line-height:1.1; }
+    .stat-l { font-size:10px; color:#8a3040; margin-top:1px; text-transform:uppercase; letter-spacing:0.5px; }
+
+    .controls { display:flex; gap:6px; margin-bottom:8px; align-items:center; flex-wrap:wrap; }
+    .tab-btn { font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; padding:5px 14px; border-radius:6px; border:1.5px solid #e0b0b5; background:#fff; color:#8a3040; cursor:pointer; transition:all .15s; }
+    .tab-btn.active { background:var(--red); color:#fff; border-color:var(--red); }
+    .tab-btn:hover:not(.active) { background:#fff0f1; border-color:var(--red); }
+    .search-wrap { flex:1; min-width:160px; position:relative; }
+    .search-wrap i { position:absolute; left:8px; top:50%; transform:translateY(-50%); font-size:14px; color:#c07080; }
+    .search-wrap input { width:100%; padding:5px 8px 5px 28px; border:1.5px solid #e0b0b5; border-radius:6px; font-size:12px; color:#1a0608; font-family:'DM Sans',sans-serif; outline:none; transition:border .15s; }
+    .search-wrap input:focus { border-color:var(--red); }
+    .upload-btn { font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; padding:5px 12px; border-radius:6px; border:1.5px solid #e0b0b5; background:#fff; color:var(--red); cursor:pointer; display:flex; align-items:center; gap:4px; transition:all .15s; white-space:nowrap; }
+    .upload-btn:hover { background:#fff0f1; border-color:var(--red); }
+    .export-btn { font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; padding:5px 12px; border-radius:6px; border:1.5px solid var(--red); background:var(--red); color:#fff; cursor:pointer; display:flex; align-items:center; gap:4px; transition:all .15s; white-space:nowrap; }
+    .export-btn:hover { background:var(--red2); }
+
+    .table-wrap { background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+    .table-title { padding:8px 14px; background:#fff; border-bottom:1px solid #fad0d3; display:flex; align-items:center; gap:6px; }
+    .table-title i { font-size:14px; color:var(--red); }
+    .table-title span { font-family:'Rajdhani',sans-serif; font-size:15px; font-weight:600; color:var(--red); }
+    .table-title small { color:#c07080; font-size:11px; margin-left:auto; }
+    .table-scroll { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; }
+    th { background:#fff5f5; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.6px; color:#8a3040; padding:7px 12px; text-align:left; border-bottom:1px solid var(--border); }
+    td { padding:5px 12px; font-size:12px; color:#1a0608; border-bottom:0.5px solid #fae8ea; }
+    tr:last-child td { border-bottom:none; }
+    tr:hover td { background:#fff8f8; }
+    .num-col { color:#c07080; font-size:11px; width:32px; }
+    .pdd-tag { background:#fff0f1; color:var(--red); font-size:10px; font-weight:600; padding:2px 7px; border-radius:4px; border:1px solid #fad0d3; display:inline-block; font-family:'Rajdhani',sans-serif; letter-spacing:0.5px; }
+    .aprov { display:inline-flex; align-items:center; gap:3px; background:#f0fff4; color:#1a7a3a; font-size:10px; font-weight:600; padding:2px 8px; border-radius:20px; border:1px solid #b8ecc6; }
+    .reprov { display:inline-flex; align-items:center; gap:3px; background:#fff0f0; color:#a32d2d; font-size:10px; font-weight:600; padding:2px 8px; border-radius:20px; border:1px solid #f7c1c1; }
+    .pend { display:inline-flex; align-items:center; gap:3px; background:#fffbf0; color:#7a5a00; font-size:10px; font-weight:600; padding:2px 8px; border-radius:20px; border:1px solid #fac775; }
+    .aprov i, .reprov i, .pend i { font-size:11px; }
+    .area-spn { background:#fff0f1; color:var(--red); font-size:10px; font-weight:700; padding:2px 7px; border-radius:4px; font-family:'Rajdhani',sans-serif; }
+    .area-mg { background:#fdf0ff; color:#8a3a9a; font-size:10px; font-weight:700; padding:2px 7px; border-radius:4px; font-family:'Rajdhani',sans-serif; }
+    .empty { text-align:center; padding:1.5rem; color:#c07080; font-size:12px; }
+    #fileInput { display:none; }
+
+    .pager { display:flex; align-items:center; gap:5px; padding:7px 12px; border-top:0.5px solid #fae8ea; justify-content:flex-end; }
+    .pg-btn { background:#fff; border:1px solid #e0b0b5; color:var(--red); font-size:11px; padding:3px 9px; border-radius:5px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+    .pg-btn:hover { background:#fff0f1; }
+    .pg-btn:disabled { opacity:0.35; cursor:default; }
+    .pg-info { font-size:11px; color:#c07080; }
+
+    .toast { position:fixed; bottom:16px; right:16px; background:#1a0608; color:#fff; padding:8px 16px; border-radius:8px; font-size:12px; z-index:999; opacity:0; transform:translateY(6px); transition:opacity .3s, transform .3s; pointer-events:none; }
+    .toast.show { opacity:1; transform:translateY(0); }
+
+    .drop-overlay { display:none; position:fixed; inset:0; background:rgba(230,26,15,0.07); border:3px dashed var(--red); z-index:500; align-items:center; justify-content:center; font-family:'Rajdhani',sans-serif; font-size:20px; color:var(--red); font-weight:700; letter-spacing:1px; border-radius:12px; }
+    .drop-overlay.active { display:flex; }
+
+    @media (max-width:600px) {
+      .stats-row { grid-template-columns:repeat(2,1fr); }
+      .header { flex-direction:column; align-items:flex-start; }
+      .h-right { align-self:flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="drop-overlay" id="dropOverlay">
+  <i class="ti ti-upload" style="margin-right:8px"></i> Solte o arquivo JSON aqui
+</div>
+
+<div class="container">
+  <div class="header">
+    <div class="h-left">
+      <h1><i class="ti ti-steering-wheel"></i> Cadastro de Motorista</h1>
+      <p>Painel de aprovação de bases — atualizado via importação de arquivo</p>
+      <div class="h-badges">
+        <span class="badge">SPN</span>
+        <span class="badge">MG</span>
+        <span class="badge hl" id="lastUpdate">Base: Mai/2025</span>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="jt-box">
+        <div class="jt-name">J&T</div>
+        <div class="jt-sub">EXPRESS</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-row" id="statsRow"></div>
+
+  <div class="controls">
+    <button class="tab-btn active" onclick="setTab('todos')" id="tab-todos">Todos</button>
+    <button class="tab-btn" onclick="setTab('SPN')" id="tab-SPN">SPN</button>
+    <button class="tab-btn" onclick="setTab('MG')" id="tab-MG">MG</button>
+    <div class="search-wrap">
+      <i class="ti ti-search"></i>
+      <input type="text" placeholder="Buscar motorista ou base..." oninput="onSearch(this.value)"/>
+    </div>
+    <label class="upload-btn" for="fileInput"><i class="ti ti-upload"></i> Importar Base</label>
+    <input type="file" id="fileInput" accept=".json" onchange="handleFile(event)"/>
+    <button class="export-btn" onclick="exportCSV()"><i class="ti ti-download"></i> Exportar CSV</button>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-title">
+      <i class="ti ti-clipboard-check"></i>
+      <span id="tableLabel">Todos os Motoristas</span>
+      <small id="tableCount">—</small>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:32px">#</th>
+            <th>Nome</th>
+            <th style="width:120px">PDD / Base</th>
+            <th style="width:130px">Aprovação</th>
+            <th style="width:60px">Área</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pager" id="pager"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const INITIAL_DATA=[{"nome":"JADSON DA SILVA RIBEIRO","pdd":"CPE-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Diego de Carvalho Ribeiro","pdd":"VGS-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"MARCIO CRISTIANO BATISTA","pdd":"MII-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"IGOR ALBERTO DOS ANJOS MORAES","pdd":"ARU-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Ariane Teixeira de Messias Ribeiro","pdd":"SCL- SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Daniele Eufrasio Marciano","pdd":"SCL- SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"DANILO PEIXOTO CINTRA","pdd":"FRC-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"DIEGO HENRIQUE SILVA","pdd":"FRC-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"ROBERTO EMILIO BENTLIN","pdd":"FRC-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"ANDERSON GOMES DE MOURA","pdd":"MII-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"ROBERVAL FELIPE DINIZ","pdd":"BAU-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"EVERTON LABORDA","pdd":"BAU-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Victor Matheus Da Silva Oliveira","pdd":"PPB-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"BARBARA MARIANO DE OLIVEIRA LINS","pdd":"PPB-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Neliane Fatima Filipiaki","pdd":"SCL- SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Carlos Henrique Nogueira","pdd":"FERN-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"REGINALDO DE JESUS ROCHA","pdd":"RDN 02-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"MARA RUBIA DA SILVA SOARES","pdd":"BHZ 03-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"Patricia Janaina Alves","pdd":"FERN-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Roselene Cristina Pereira Dos Santos","pdd":"FERN-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"LUMA PAULITA DE ARAUJO NASCIMENTO","pdd":"POJ -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"CAMILA OLIVEIRA DE SOUZA SANTOS","pdd":"ARU-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"LUCIANA FERNANDA DA SILVA","pdd":"FRC-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"ITAIZA FARIA DE LIMA","pdd":"FRC-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"THIAGO DE OLIVEIRA BARBARA","pdd":"RAO-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"SARA DIAS CABRAL","pdd":"CPE-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"ALAN TORRES DA SILVA","pdd":"FERN-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Samira Rocha Lopes","pdd":"BTC-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"AMANDA BERTOLDI FONSECA DE VASCONCELOS","pdd":"CPE-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"MARGARETH OLIVEIRA ASSIS DE SOUZA","pdd":"CPE-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"BRUNO FERREIRA DOS SANTOS","pdd":"JNA -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"SARAH RODRIGUES SANTOS DIAS","pdd":"BTM -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"THIAGO CAETANO DE CARVALHO","pdd":"BTM -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"WESLEI ALCANTARA","pdd":"CGE -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"MATEUS GUEDES GODINHO","pdd":"RDN 02-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"MATHEUS FERREIRA GOMES","pdd":"FRT -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"THAYSA GALAN PARLANGELI ALAMEDA","pdd":"SJP-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"PAULO SERGIO TAFNER","pdd":"SJP-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"MARCOS THIAGO SANTOS GONCALVES","pdd":"QDF -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"EDERSON JOSE GOTARDO DA SILVA","pdd":"RAO-02","aprovacao":"APROVADO","area":"SPN"},{"nome":"ANA CECILIA OLIVEIRA CALDEIRA","pdd":"IBR -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"JOSIEL DE SOUSA OLIVEIRA","pdd":"RAO-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"MARCOS THIAGO SANTOS GONCALVES","pdd":"RAO-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"LEANDRO GOMES BARBOSA","pdd":"BTM -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"BARBARA MEDEIROS FERNANDES DE SOUZA","pdd":"BBD-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"HELI ILIDIO FERREIRA","pdd":"SAB -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"LUKA PEREIRA DA SILVA","pdd":"FERN-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"ROBSON PEREIRA BRAGA","pdd":"RAO-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Jose Roberto Vizon Junior","pdd":"BTC- SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Daniel Rodrigues da Silva","pdd":"BTC- SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"NATHAN HENRIQUE DA SILVA","pdd":"CPE-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"RICK BATISTA DA SILVA","pdd":"CAZ-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"MATHEUS OLIVEIRA","pdd":"CGE -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"LARISSA CARVALHO OLIVEIRA","pdd":"PPY -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"CHARLIVAN SILVA DA COSTA","pdd":"NVL -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"WALMIR DA SILVA OLIVEIRA","pdd":"IBR -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"ALAN ANTONIO GRIGORIO SILVA","pdd":"MNH -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"EZEQUIAS SOARES DE SOUZA","pdd":"RDN 02-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"DARLUCIA DOS REIS","pdd":"BTM -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"HALLAN SANTOS SILVA","pdd":"BHZ 03-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"DAMARIS ALVES DOS SANTOS","pdd":"BHZ 03-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"LUCAS VIEIRA ALVES SOARE","pdd":"BTM -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"Emerson mateus de andrade ferreira","pdd":"EXT -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"Ronaldo Fernandes Alonso","pdd":"CRL -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"ELLERY ZACARIAS DE VASCONCELOS","pdd":"CTG -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"ANA CAROLINA FERREIRA SILVA PAULINO","pdd":"PTC -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"ENIVALDO FERREIRA DE ALMEIDA","pdd":"POO -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"ROSIANY BOTELHO RODRIGUES","pdd":"IPN -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"DIVA GONÇALVES CAMPOS NETA","pdd":"SZD-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"JESSICA FERREIRA BARBOSA","pdd":"JUB -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"ADILSON MARTINS","pdd":"CGE -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"FABIANO MANOEL DE OLIVEIRA","pdd":"JDI-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"ELISANGELA PEREIRA DE SOUSA COSTA","pdd":"JDI-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"WELBERT MATOS","pdd":"CGE -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"Douglas Elias Alves da Silva","pdd":"BHZ 04-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"Nathalia Luiza Parada Marques Fonseca","pdd":"BHZ 04-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"Gean Luca Alves Castro","pdd":"BHZ 04-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"Neidimar Maria de Oliveira","pdd":"ITU -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"CAIQUE DA SILVA QUERUBINO","pdd":"VCS -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"GISELE BARBOSA GOMES","pdd":"VCS -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"ANTENOR RODRIGUES DA MATA NETO","pdd":"MNH -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"Gleison Junio Dias","pdd":"JMV -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"GUSTAVO HENRIQUE LEAL PINTO","pdd":"BTM -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"Nelson Marques Garrucho Filho","pdd":"BTC- SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"Ricardo Henrique Passarelli Costa","pdd":"BTC- SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"VALERIA BARBOSA DE OLIVERIA","pdd":"PPB-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"BRUNO DA SILVA MARTINS","pdd":"CTG -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"Erick Bryan Lopes do Prado Panelli","pdd":"BTC- SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"DEGMAR DA SILVA SANTANA","pdd":"IRM -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"LUIS FELIPE DOS SANTOS","pdd":"SON-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"JOAO VICTOR NOGUEIRA DE SOUZA DA SILVA","pdd":"CPE-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"VICTOR HUGO MARTINS BARROSO","pdd":"RAO 02-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"RENATO APARECIDO PIMENTEL","pdd":"RAO 02-SP","aprovacao":"APROVADO","area":"SPN"},{"nome":"RENATO ANDRADE TAVARES","pdd":"PTU -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"RAFAEL OLIVEIRA AMATO","pdd":"CGE -MG","aprovacao":"APROVADO","area":"MG"},{"nome":"AREZIO ANTONIO SILVA","pdd":"BHZ 05-MG","aprovacao":"APROVADO","area":"MG"},{"nome":"VANILTON FELICIO DA SILVA","pdd":"RDN 02-MG","aprovacao":"APROVADO","area":"MG"}];
+
+let allData=[...INITIAL_DATA],currentTab='todos',searchTerm='',page=1;
+const PER_PAGE=20;
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1).toLowerCase();}
+function toTitleCase(s){return s.split(' ').map(w=>w.length>2?cap(w):w.toLowerCase()).join(' ');}
+function filtered(){return allData.filter(r=>{const m=currentTab==='todos'||r.area===currentTab;const q=searchTerm.toLowerCase();return m&&(!q||r.nome.toLowerCase().includes(q)||r.pdd.toLowerCase().includes(q));});}
+function renderStats(){const spn=allData.filter(r=>r.area==='SPN').length,mg=allData.filter(r=>r.area==='MG').length,aprov=allData.filter(r=>r.aprovacao==='APROVADO').length;document.getElementById('statsRow').innerHTML=`<div class="stat"><div class="stat-n">${allData.length}</div><div class="stat-l">Total</div></div><div class="stat"><div class="stat-n">${spn}</div><div class="stat-l">SPN</div></div><div class="stat"><div class="stat-n" style="color:#8a3a9a">${mg}</div><div class="stat-l">MG</div></div><div class="stat"><div class="stat-n" style="color:#1a7a3a">${aprov}</div><div class="stat-l">Aprovados</div></div>`;}
+function aprovTag(v){if(v==='APROVADO')return`<span class="aprov"><i class="ti ti-circle-check"></i>${v}</span>`;if(v==='REPROVADO')return`<span class="reprov"><i class="ti ti-circle-x"></i>${v}</span>`;return`<span class="pend"><i class="ti ti-clock"></i>${v}</span>`;}
+function renderTable(){const rows=filtered(),total=rows.length,maxPage=Math.ceil(total/PER_PAGE)||1;if(page>maxPage)page=maxPage;const slice=rows.slice((page-1)*PER_PAGE,page*PER_PAGE);document.getElementById('tableLabel').textContent={todos:'Todos os Motoristas',SPN:'Motoristas — SPN',MG:'Motoristas — MG'}[currentTab];document.getElementById('tableCount').textContent=total+' registro'+(total!==1?'s':'');const tbody=document.getElementById('tbody');if(!slice.length){tbody.innerHTML='<tr><td colspan="5" class="empty">Nenhum motorista encontrado.</td></tr>';return;}tbody.innerHTML=slice.map((r,i)=>{const idx=(page-1)*PER_PAGE+i+1,nome=toTitleCase(r.nome),area=r.area==='SPN'?`<span class="area-spn">SPN</span>`:`<span class="area-mg">MG</span>`;return`<tr><td class="num-col">${idx}</td><td style="font-weight:500">${nome}</td><td><span class="pdd-tag">${r.pdd.trim()}</span></td><td>${aprovTag(r.aprovacao)}</td><td>${area}</td></tr>`;}).join('');const pager=document.getElementById('pager');if(maxPage<=1){pager.innerHTML='';return;}pager.innerHTML=`<button class="pg-btn" onclick="goPage(${page-1})" ${page<=1?'disabled':''}>‹ Ant.</button><span class="pg-info">Pág. ${page} / ${maxPage}</span><button class="pg-btn" onclick="goPage(${page+1})" ${page>=maxPage?'disabled':''}>Próx. ›</button>`;}
+function goPage(p){page=p;renderTable();}
+function setTab(t){currentTab=t;page=1;['todos','SPN','MG'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('active',x===t));renderTable();}
+function onSearch(v){searchTerm=v;page=1;renderTable();}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+function handleFile(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=ev=>{try{const data=JSON.parse(ev.target.result);if(!Array.isArray(data))throw new Error('Esperado array');allData=data.map(r=>({nome:r.nome||r.NOME||'',pdd:r.pdd||r.PDD||'',aprovacao:(r.aprovacao||r['APROVAÇÃO']||'APROVADO').toUpperCase(),area:(r.area||r['ÁREA']||'').toUpperCase()})).filter(r=>r.nome);page=1;renderStats();renderTable();const now=new Date();document.getElementById('lastUpdate').textContent='Atualizado '+now.toLocaleDateString('pt-BR');showToast('✓ Base importada — '+allData.length+' registros');}catch(err){showToast('Erro ao ler JSON: '+err.message);}};reader.readAsText(file);e.target.value='';}
+function exportCSV(){const rows=filtered(),csv='Nome,PDD,Aprovação,Área\n'+rows.map(r=>`"${r.nome}","${r.pdd}","${r.aprovacao}","${r.area}"`).join('\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='motoristas_export.csv';a.click();URL.revokeObjectURL(a.href);showToast('✓ CSV exportado — '+rows.length+' registros');}
+document.addEventListener('dragover',e=>{e.preventDefault();document.getElementById('dropOverlay').classList.add('active');});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.getElementById('dropOverlay').classList.remove('active');});
+document.addEventListener('drop',e=>{e.preventDefault();document.getElementById('dropOverlay').classList.remove('active');const file=e.dataTransfer.files[0];if(file&&file.name.endsWith('.json')){handleFile({target:{files:[file],value:''}});}else{showToast('Por favor, arraste um arquivo .json');}});
+renderStats();renderTable();
+</script>
+</body>
+</html>
